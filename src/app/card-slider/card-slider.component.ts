@@ -51,7 +51,6 @@ export class CardSliderComponent implements OnInit {
     });
 
     this.userService.user$.subscribe(u=>{
-      console.log("456456456",u);
       if(u!=null && u.preferences!=null && u.preferences.span!==null){
         this.span = u.preferences.span;
         for(var i in this._cards){
