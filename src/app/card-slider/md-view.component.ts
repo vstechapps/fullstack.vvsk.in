@@ -29,13 +29,13 @@ export class MdViewComponent implements OnChanges {
   async ngOnChanges(changes: SimpleChanges): Promise<void> {
     
     if (changes['data']) {
-      let md = await Firebase.read("markdowns", this.data);
-      if(md==null){
+       let mdjson = (await Firebase.read("markdowns", this.data)).data?.[0] || null;
+      if(mdjson==null){
         this.renderedContent = "<p>Error: Content not found for id: " + this.data + "</p>";
         return;
       }
       if(this.mdx != null) {
-        this.renderedContent = this.mdx.renderPreview(this.data, 'pdf', 'elevate');
+        this.renderedContent = this.mdx.renderPreview(mdjson["content"], 'pdf', 'elevate');
       } else {
         this.renderedContent = "<p>Error: Content Loading for id: " + this.data + "</p>";
       }
