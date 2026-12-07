@@ -128,3 +128,7 @@ a {
 	padding-left: 10px;
 	color: var(--text-muted, #7f8ca3);
 }
+
+.theme-elevate{
+	background: none;
+}
