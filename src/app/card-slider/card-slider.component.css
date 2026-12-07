@@ -12,8 +12,6 @@
 .activity-container.md-card {
   display: flex;
   flex-direction: column;
-  height: fit-content;
-  max-height: calc(100dvh - var(--header-height, 71px) - 24px);
 }
 
 .md-card .slider-viewport {
