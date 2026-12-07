@@ -1,0 +1,40 @@
+<div class="main-content">
+  <nav class="breadcrumb text-subtitle">
+    <a routerLink="">🏠 Home</a>
+    <span>/</span>
+    <span>🛠️ Projects</span>
+  </nav>
+
+  <article>
+    <div class="m-20">
+      <div class="d-ib">
+        <h1>Browse <span class="text-gradient">Projects</span></h1>
+      </div>
+    </div>
+  </article>
+
+  <explore-premium></explore-premium>
+
+  <p *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</p>
+  <p *ngIf="hasLoaded && !errorMessage && projects.length === 0">No projects are available yet.</p>
+
+  <div class="grid grid-3" *ngIf="projects.length > 0">
+    <div class="card card-interactive" *ngFor="let project of projects">
+      <div class="card-header">
+        <span class="text-small">{{ project.category || 'Project' }}</span>
+        <span class="badge">
+          <i class="bi" [ngClass]="{'bi-lock': project.locked, 'bi-unlock': !project.locked}"></i>
+          {{ project.locked ? 'Locked' : 'Unlocked' }}
+        </span>
+      </div>
+      <div class="card-body">
+        <h3>{{ project.title }}</h3>
+        <p *ngIf="project.description || project.summary">{{ project.description || project.summary }}</p>
+      </div>
+      <div class="card-footer">
+        <span *ngIf="project.xp != null" class="badge badge-gold">+{{ project.xp }} XP</span>
+        <span *ngIf="project.locked" class="text-small">Subscribe to unlock</span>
+      </div>
+    </div>
+  </div>
+</div>

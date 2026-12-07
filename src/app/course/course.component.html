@@ -42,7 +42,7 @@
                         </td>
                         <td [style.text-align]="app.isMobile?'left':'center'">
                             <span>
-                                <button class="btn btn-primary" style="font-size:20px" [routerLink]="['/courses', course.id,'explore']">{{userprogress?.started ? "Resume" : "Start"}} <i class="bi bi-play" style="font-size:30px;"></i></button>
+                                <button class="btn btn-primary" style="font-size:20px" [routerLink]="['/courses', course.id,'view']">{{userprogress?.started ? "Resume" : "Start"}} <i class="bi bi-play" style="font-size:30px;"></i></button>
                             </span>
                         </td>
                     </tr>
@@ -52,7 +52,7 @@
                         <td><span class="text-index">{{i+1}}</span><span class="text-subtitle">{{topic.title}}</span></td>
                         <td style="text-align:center">
                             <button *ngIf="completed.includes(course.id + '_' + topic.id)" class="btn btn-success"><i class="bi bi-check-circle"></i></button>
-                            <button *ngIf="!completed.includes(course.id + '_' + topic.id) && userprogress?.next === topic.id" class="btn btn-primary" [routerLink]="['/roadmaps', course.id, 'explore']"><i class="bi bi-play-circle"></i></button>
+                            <button *ngIf="!completed.includes(course.id + '_' + topic.id) && userprogress?.next === topic.id" class="btn btn-primary" [routerLink]="['/courses', course.id, 'view']"><i class="bi bi-play-circle"></i></button>
                             <button *ngIf="!completed.includes(course.id + '_' + topic.id) && userprogress?.next !== topic.id" class="btn btn-gradient"><i class="bi bi-lock"></i></button>
                         </td>
                     </tr>
